@@ -22,7 +22,7 @@ function MyInformation() {
 
       try {
         const parsedUser = JSON.parse(storedUser);
-        const response = await fetch(`http://localhost:3300/api/users/${parsedUser.id}`);
+        const response = await fetch(`http://localhost:3000/api/users/${parsedUser.id}`);
         
         if (!response.ok) throw new Error("Não foi possível carregar os dados.");
 
@@ -56,7 +56,7 @@ function MyInformation() {
   const handleUpdate = async () => {
     setLoading(true);
     try {
-      const response = await fetch(`http://localhost:3300/api/users/${user.id}`, {
+      const response = await fetch(`http://localhost:3000/api/users/${user.id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(user) // Enviamos o objeto user completo com o delivery atualizado

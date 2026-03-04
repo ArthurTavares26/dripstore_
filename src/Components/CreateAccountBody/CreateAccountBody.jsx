@@ -57,7 +57,7 @@ function CreateAccountBody() {
         formData.state
 
       if (hasAddress) {
-        const deliveryResponse = await fetch("http://localhost:3300/api/delivery-address", {
+        const deliveryResponse = await fetch("http://localhost:3000/api/delivery-address", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -79,7 +79,7 @@ function CreateAccountBody() {
         deliveryId = deliveryData.id
       }
 
-      const userResponse = await fetch("http://localhost:3300/api/users", {
+      const userResponse = await fetch("http://localhost:3000/api/users", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
