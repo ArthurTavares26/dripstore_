@@ -86,87 +86,159 @@ function MyInformation() {
   // Lógica para verificar se o endereço existe e tem conteúdo real
   const hasAddress = user.delivery && user.delivery.address && user.delivery.address.trim() !== "";
 
-  return (
-    <div id="myInformation" className={loading ? "opacity-50" : ""}>
-      <header className="info-header">
-        <h3>Minhas Informações</h3>
-        <button className="edit-btn" onClick={() => setEdit(!edit)}>
-          {edit ? "Cancelar" : "Editar Perfil"}
-        </button>
-      </header>
+return (
+  <div id="myInformation" className={`my-info-wrapper ${loading ? "opacity-50" : ""}`}>
+    
+    {/* ===== MENU LATERAL ===== */}
+    <aside className="sidebar">
+      <h4 className="sidebar-title">Meu Perfil</h4>
+      <ul className="sidebar-menu">
+        <li>Meus Pedidos</li>
+        <li className="active">Minhas Informações</li>
+        <li>Métodos de Pagamento</li>
+      </ul>
+    </aside>
 
-      <hr />
-
-      <section className="info-section">
-        <h2>Dados Pessoais</h2>
-        <div className="fields-grid">
-          {edit ? (
-            <>
-              <div className="input-group">
-                <label>Nome Completo</label>
-                <input value={user.name || ""} onChange={e => handleChange("name", e.target.value)} />
-              </div>
-              <div className="input-group">
-                <label>E-mail</label>
-                <input value={user.mail || ""} onChange={e => handleChange("mail", e.target.value)} />
-              </div>
-              <div className="input-group">
-                <label>CPF</label>
-                <input value={user.cpf || ""} onChange={e => handleChange("cpf", e.target.value)} />
-              </div>
-              <div className="input-group">
-                <label>Celular</label>
-                <input value={user.cellphone || ""} onChange={e => handleChange("cellphone", e.target.value)} />
-              </div>
-            </>
-          ) : (
-            <div className="display-data">
-              <p><strong>Nome:</strong> {user.name}</p>
-              <p><strong>Email:</strong> {user.mail}</p>
-              <p><strong>CPF:</strong> {user.cpf}</p>
-              <p><strong>Celular:</strong> {user.cellphone}</p>
-            </div>
-          )}
-        </div>
-      </section>
-
-      <section className="info-section">
-        <h2>Endereço de Entrega</h2>
-        <div className="fields-grid">
-          {edit ? (
-            <>
-              <input placeholder="CEP" value={user.delivery.zip_code} onChange={e => handleDeliveryChange("zip_code", e.target.value)} />
-              <input placeholder="Endereço" value={user.delivery.address} onChange={e => handleDeliveryChange("address", e.target.value)} />
-              <input placeholder="Bairro" value={user.delivery.neighborhood} onChange={e => handleDeliveryChange("neighborhood", e.target.value)} />
-              <input placeholder="Cidade" value={user.delivery.city} onChange={e => handleDeliveryChange("city", e.target.value)} />
-              <input placeholder="Estado" value={user.delivery.state} onChange={e => handleDeliveryChange("state", e.target.value)} />
-            </>
-          ) : (
-            <div className="display-data">
-              {hasAddress ? (
-                <>
-                  <p><strong>Rua:</strong> {user.delivery.address}</p>
-                  <p><strong>Bairro:</strong> {user.delivery.neighborhood}</p>
-                  <p><strong>Cidade:</strong> {user.delivery.city} - {user.delivery.state}</p>
-                  <p><strong>CEP:</strong> {user.delivery.zip_code}</p>
-                </>
-              ) : (
-                <p className="no-data">Nenhum endereço cadastrado.</p>
-              )}
-            </div>
-          )}
-        </div>
-      </section>
-
-      {edit && (
-        <div className="actions">
-          <button className="save-btn" onClick={handleUpdate} disabled={loading}>
-            {loading ? "Salvando..." : "Salvar Alterações"}
+    {/* ===== CONTEÚDO PRINCIPAL ===== */}
+    <div className="my-info-container">
+      <div className="my-info-card">
+        
+        <header className="info-header">
+          <h3>Minhas Informações</h3>
+          <button className="edit-btn" onClick={() => setEdit(!edit)}>
+            {edit ? "Cancelar" : "Editar"}
           </button>
-        </div>
-      )}
-    </div>
-  );
-}
+        </header>
 
-export default MyInformation;
+        <hr className="divider" />
+
+        {/* ================= DADOS PESSOAIS ================= */}
+        <section className="info-section">
+          <h2 className="section-title">Informações Pessoais</h2>
+
+          <div className="fields-grid">
+            {edit ? (
+              <>
+                <div className="input-group">
+                  <label>Nome Completo</label>
+                  <input
+                    value={user.name || ""}
+                    onChange={e => handleChange("name", e.target.value)}
+                  />
+                </div>
+
+                <div className="input-group">
+                  <label>E-mail</label>
+                  <input
+                    value={user.mail || ""}
+                    onChange={e => handleChange("mail", e.target.value)}
+                  />
+                </div>
+
+                <div className="input-group">
+                  <label>CPF</label>
+                  <input
+                    value={user.cpf || ""}
+                    onChange={e => handleChange("cpf", e.target.value)}
+                  />
+                </div>
+
+                <div className="input-group">
+                  <label>Celular</label>
+                  <input
+                    value={user.cellphone || ""}
+                    onChange={e => handleChange("cellphone", e.target.value)}
+                  />
+                </div>
+              </>
+            ) : (
+              <div className="display-data">
+                <p><strong>Nome:</strong> {user.name}</p>
+                <p><strong>Email:</strong> {user.mail}</p>
+                <p><strong>CPF:</strong> {user.cpf}</p>
+                <p><strong>Celular:</strong> {user.cellphone}</p>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* ================= ENDEREÇO ================= */}
+        <section className="info-section">
+          <h2 className="section-title">Informações de Entrega</h2>
+
+          <div className="fields-grid">
+            {edit ? (
+              <>
+                <div className="input-group">
+                  <label>CEP</label>
+                  <input
+                    value={user.delivery.zip_code}
+                    onChange={e => handleDeliveryChange("zip_code", e.target.value)}
+                  />
+                </div>
+
+                <div className="input-group">
+                  <label>Endereço</label>
+                  <input
+                    value={user.delivery.address}
+                    onChange={e => handleDeliveryChange("address", e.target.value)}
+                  />
+                </div>
+
+                <div className="input-group">
+                  <label>Bairro</label>
+                  <input
+                    value={user.delivery.neighborhood}
+                    onChange={e => handleDeliveryChange("neighborhood", e.target.value)}
+                  />
+                </div>
+
+                <div className="input-group">
+                  <label>Cidade</label>
+                  <input
+                    value={user.delivery.city}
+                    onChange={e => handleDeliveryChange("city", e.target.value)}
+                  />
+                </div>
+
+                <div className="input-group">
+                  <label>Estado</label>
+                  <input
+                    value={user.delivery.state}
+                    onChange={e => handleDeliveryChange("state", e.target.value)}
+                  />
+                </div>
+              </>
+            ) : (
+              <div className="display-data">
+                {hasAddress ? (
+                  <>
+                    <p><strong>Rua:</strong> {user.delivery.address}</p>
+                    <p><strong>Bairro:</strong> {user.delivery.neighborhood}</p>
+                    <p><strong>Cidade:</strong> {user.delivery.city} - {user.delivery.state}</p>
+                    <p><strong>CEP:</strong> {user.delivery.zip_code}</p>
+                  </>
+                ) : (
+                  <p className="no-data">Nenhum endereço cadastrado.</p>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {edit && (
+          <div className="actions">
+            <button
+              className="save-btn"
+              onClick={handleUpdate}
+              disabled={loading}
+            >
+              {loading ? "Salvando..." : "Salvar Alterações"}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+);}
+export default MyInformation
