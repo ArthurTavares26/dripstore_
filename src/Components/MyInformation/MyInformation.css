@@ -1,0 +1,215 @@
+/* ====== CONTAINER PRINCIPAL ====== */
+#myInformation {
+  background-color: #f3f3f6;
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* efeito quando está salvando */
+.opacity-50 {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ====== CARD ====== */
+.my-info-card {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 900px;
+  border-radius: 6px;
+  padding: 30px 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* ====== HEADER ====== */
+.info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.info-header h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+/* Botão editar */
+.edit-btn {
+  background: none;
+  border: none;
+  color: #e91e63;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.edit-btn:hover {
+  opacity: 0.7;
+}
+
+/* Linha divisória */
+.divider {
+  border: none;
+  border-top: 1px solid #e5e5e5;
+  margin: 20px 0 30px 0;
+}
+
+/* ====== SEÇÕES ====== */
+.info-section {
+  margin-bottom: 30px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #444;
+}
+
+/* ====== DADOS EM VISUALIZAÇÃO ====== */
+.display-data p {
+  margin: 6px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.display-data strong {
+  color: #333;
+  font-weight: 600;
+}
+
+.no-data {
+  font-size: 14px;
+  color: #999;
+}
+
+/* ====== GRID DE INPUTS ====== */
+.fields-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px 25px;
+}
+
+/* ====== INPUT GROUP ====== */
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: #666;
+}
+
+.input-group input {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #e91e63;
+  box-shadow: 0 0 0 2px rgba(233, 30, 99, 0.1);
+}
+
+/* ====== BOTÃO SALVAR ====== */
+.actions {
+  margin-top: 20px;
+  text-align: right;
+}
+
+.save-btn {
+  background-color: #e91e63;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.save-btn:hover {
+  background-color: #d81b60;
+}
+
+.save-btn:disabled {
+  background-color: #f48fb1;
+  cursor: not-allowed;
+}
+
+/* ====== ESTADOS ====== */
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.error-message {
+  text-align: center;
+  padding: 40px;
+  color: #d32f2f;
+  font-weight: 600;
+}
+
+/* ===== SIDEBAR ESTILO DO PRINT ===== */
+
+.sidebar {
+  width: 240px;
+  background-color: #f5f5f7;
+  padding: 25px;
+  border-radius: 4px;
+}
+
+/* Título */
+.sidebar-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+/* Lista */
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Itens */
+.sidebar-menu li {
+  font-size: 14px;
+  color: #666;
+  padding: 12px 0;
+  border-top: 1px solid #e3e3e3;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* Remove a linha do primeiro item */
+.sidebar-menu li:first-child {
+  border-top: none;
+}
+
+/* Hover */
+.sidebar-menu li:hover {
+  color: #e91e63;
+}
+
+/* Item ativo */
+.sidebar-menu .active {
+  color: #e91e63;
+  font-weight: 600;
+}
