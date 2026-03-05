@@ -7,6 +7,8 @@ import CreateAccountPage from './Pages/CreateAccountPage';
 import ProductList from './Pages/ProductListPage';
 import Login from './Pages/Login'
 import MyInformationPages from './Pages/MyInformationPages';
+import ProductDetail from './Components/ProductDetail/ProductDetail';
+import ProductDetails from './Pages/ProductDetail';
 
 
 function App() {
@@ -22,6 +24,7 @@ function App() {
           <Route path='/productList' element={<ProductList />} />
           <Route path='/login' element={<Login />} />
           <Route path='/myInformation' element={<MyInformationPages />} />
+          <Route path="/produto/:id" element={<ProductDetails />} />
 
         </Routes>
       </BrowserRouter>

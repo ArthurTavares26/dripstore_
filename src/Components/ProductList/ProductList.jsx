@@ -1,28 +1,28 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import Card from "../Card/Card";
 import "./ProductList.css";
 
 function ProductList() {
   const [products, setProducts] = useState([]);
-  const [brandFilters, setBrandFilters] = useState({
-    Adidas: false,
-    Nike: false,
-    Puma: false,
-    "K-Swiss": false,
-    Asics: false,
-    "New Balance": false,
-  });
-  const [genderFilters, setGenderFilters] = useState({
-    Masculino: false,
-    Feminino: false,
-    Unissex: false,
-  });
+  const [brandFilters, setBrandFilters] = useState({});
   const [sortOrder, setSortOrder] = useState("relevant");
 
   useEffect(() => {
-    fetch("https://691e5f8abb52a1db22bdb573.mockapi.io/api/products")
+    fetch("http://localhost:3000/api/products")
       .then((res) => res.json())
-      .then((data) => setProducts(data))
+      .then((data) => {
+        setProducts(data);
+
+        // cria filtros automaticamente baseado nas marcas vindas do backend
+        const brands = {};
+        data.forEach((product) => {
+          if (product.mark?.name) {
+            brands[product.mark.name] = false;
+          }
+        });
+        setBrandFilters(brands);
+      })
       .catch((err) => console.error("Erro ao buscar produtos:", err));
   }, []);
 
@@ -31,39 +31,24 @@ function ProductList() {
     setBrandFilters((prev) => ({ ...prev, [name]: checked }));
   };
 
-  const handleGenderChange = (e) => {
-    const { name, checked } = e.target;
-    setGenderFilters((prev) => ({ ...prev, [name]: checked }));
-  };
-
   const getFilteredAndSortedProducts = () => {
     const activeBrands = Object.values(brandFilters).some(Boolean);
-    const activeGenders = Object.values(genderFilters).some(Boolean);
 
     let result = products.filter((product) => {
-      // Extrai marca e gênero do campo "name"
       const brandMatch = activeBrands
-        ? Object.keys(brandFilters).some(
-            (brand) => brandFilters[brand] && product.name.includes(brand),
-          )
+        ? brandFilters[product.mark?.name]
         : true;
 
-      const genderMatch = activeGenders
-        ? Object.keys(genderFilters).some(
-            (gender) => genderFilters[gender] && product.name.includes(gender),
-          )
-        : true;
-
-      return brandMatch && genderMatch;
+      return brandMatch;
     });
 
     if (sortOrder === "price-asc") {
       result = [...result].sort(
-        (a, b) => a.discountedValue - b.discountedValue,
+        (a, b) => Number(a.price) - Number(b.price)
       );
     } else if (sortOrder === "price-desc") {
       result = [...result].sort(
-        (a, b) => b.discountedValue - a.discountedValue,
+        (a, b) => Number(b.price) - Number(a.price)
       );
     }
 
@@ -91,26 +76,11 @@ function ProductList() {
             </label>
           ))}
         </div>
-
-        <div className="filter-group">
-          <h4>Gênero</h4>
-          {Object.keys(genderFilters).map((gender) => (
-            <label key={gender}>
-              <input
-                type="checkbox"
-                name={gender}
-                checked={genderFilters[gender]}
-                onChange={handleGenderChange}
-              />{" "}
-              {gender}
-            </label>
-          ))}
-        </div>
       </aside>
 
       <main className="content">
         <div className="content-header">
-          <p>Resultados para "Tênis"</p>
+          <p>Resultados para "Produtos"</p>
 
           <select
             value={sortOrder}
@@ -124,13 +94,18 @@ function ProductList() {
 
         <div className="cards-grid">
           {filteredProducts.map((product) => (
-            <Card
+            <Link
               key={product.id}
-              category={product.category}
-              name={product.name}
-              value={product.value}
-              discountedValue={product.discountedValue}
-            />
+              to={`/produto/${product.id}`}
+              style={{ textDecoration: "none", color: "inherit" }}
+            >
+              <Card
+                category={product.category?.name}
+                name={product.name}
+                price={product.price}
+                mark={product.mark?.name}
+              />
+            </Link>
           ))}
         </div>
       </main>
