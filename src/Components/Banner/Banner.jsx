@@ -6,33 +6,52 @@ function Banner() {
   const [product, setProduct] = useState(null)
   const [quantity, setQuantity] = useState(1)
 
+  const [coupon, setCoupon] = useState("")
+  const [discountPercent, setDiscountPercent] = useState(0)
+
+  const coupons = {
+    REACT10: 0.10,
+    PROMO20: 0.20,
+    BLACK30: 0.30
+  }
+
+  // Carrega produto e desconto do localStorage ao iniciar
   useEffect(() => {
     const savedProduct = localStorage.getItem("cartProduct")
+    const savedCoupon = localStorage.getItem("cartCoupon")
+    const savedDiscount = localStorage.getItem("cartDiscount")
 
-    if (savedProduct) {
-      setProduct(JSON.parse(savedProduct))
-    }
+    if (savedProduct) setProduct(JSON.parse(savedProduct))
+    if (savedCoupon) setCoupon(savedCoupon)
+    if (savedDiscount) setDiscountPercent(Number(savedDiscount))
   }, [])
 
-  function increment() {
-    setQuantity(quantity + 1)
-  }
+  function increment() { setQuantity(quantity + 1) }
+  function decrement() { if (quantity > 1) setQuantity(quantity - 1) }
 
-  function decrement() {
-    if (quantity > 1) {
-      setQuantity(quantity - 1)
+  function applyCoupon() {
+    const normalizedCoupon = coupon.toUpperCase()
+    if (coupons[normalizedCoupon]) {
+      const discount = coupons[normalizedCoupon]
+      setDiscountPercent(discount)
+      localStorage.setItem("cartCoupon", normalizedCoupon)
+      localStorage.setItem("cartDiscount", discount)
+      alert("Cupom aplicado com sucesso!")
+    } else {
+      setDiscountPercent(0)
+      localStorage.removeItem("cartCoupon")
+      localStorage.removeItem("cartDiscount")
+      alert("Cupom inválido")
     }
   }
 
-  if (!product) {
-    return <p>Carrinho vazio</p>
-  }
+  if (!product) return <p>Carrinho vazio</p>
 
   const price = Number(product.price)
-  const discount = price * 0.3
+  const discount = price * discountPercent
   const finalPrice = price - discount
-
   const subtotal = finalPrice * quantity
+  const totalDiscount = discount * quantity
 
   return (
     <>
@@ -57,7 +76,6 @@ function Banner() {
             </div>
 
             <div className="product-counter">
-
               <div id="div-quantity">
                 <button id="btn-less" onClick={decrement}>−</button>
                 <span id="value">{quantity}</span>
@@ -69,12 +87,15 @@ function Banner() {
                 id="remove-item"
                 onClick={() => {
                   localStorage.removeItem("cartProduct")
+                  localStorage.removeItem("cartCoupon")
+                  localStorage.removeItem("cartDiscount")
                   setProduct(null)
+                  setDiscountPercent(0)
+                  setCoupon("")
                 }}
               >
                 Remover Item
               </a>
-
             </div>
 
             <div className="price">
@@ -85,8 +106,8 @@ function Banner() {
               </p>
 
               <p className="current-price">
-                <span>R$ {finalPrice.toFixed(2)}</span>
-                <span>R$ {(finalPrice * quantity).toFixed(2)}</span>
+                <span className="unit-price">R$ {finalPrice.toFixed(2)}</span>
+                <span className="total-price">R$ {(finalPrice * quantity).toFixed(2)}</span>
               </p>
 
             </div>
@@ -97,8 +118,16 @@ function Banner() {
 
             <div className="discount-section">
               <h6>Cupom de desconto</h6>
-              <input type="text" placeholder="Insira seu código" />
-              <button>OK</button>
+              <input
+                type="text"
+                placeholder="Insira seu código"
+                value={coupon}
+                onChange={(e) => setCoupon(e.target.value)}
+              />
+              <button onClick={applyCoupon}>OK</button>
+              {discountPercent > 0 && (
+                <p className="coupon-applied">Cupom aplicado: {discountPercent * 100}%</p>
+              )}
             </div>
 
             <div className="shipping-section">
@@ -117,7 +146,7 @@ function Banner() {
 
           <p className="subtotal">
             <span id="font">Subtotal:</span>
-            <span>R$ {(finalPrice * quantity).toFixed(2)}</span>
+            <span>R$ {subtotal.toFixed(2)}</span>
           </p>
 
           <p className="subtotal">
@@ -127,12 +156,12 @@ function Banner() {
 
           <p className="subtotal">
             <span id="font">Desconto:</span>
-            <span>R$ {(discount * quantity).toFixed(2)}</span>
+            <span>R$ {totalDiscount.toFixed(2)}</span>
           </p>
 
           <p className="subtotal">
             <span id="total">Total:</span>
-            <span id="total-value">R$ {(finalPrice * quantity).toFixed(2)}</span>
+            <span id="total-value">R$ {subtotal.toFixed(2)}</span>
           </p>
 
           <p className="part">
