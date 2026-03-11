@@ -96,7 +96,7 @@ function ProductList() {
           {filteredProducts.map((product) => (
             <Link
               key={product.id}
-              to={`/produto/${product.id}`}
+              to={`/productsDetails/${product.id}`}
               style={{ textDecoration: "none", color: "inherit" }}
             >
               <Card

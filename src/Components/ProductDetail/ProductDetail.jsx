@@ -15,14 +15,14 @@ function ProductDetail() {
   const [selectedSize, setSelectedSize] = useState(null);
 
   const images = [
-    { image: sapatoBlue, color: "#2b6cb0" },
-    { image: sapatoYellow, color: "#ecc94b" },
-    { image: sapatoGray, color: "#a0aec0" },
-    { image: sapatoPink, color: "#f687b3" },
-    { image: sapatoIndigo, color: "#5a67d8" },
+    { image: sapatoBlue, color: "#e2e3ff" },
+    { image: sapatoYellow, color: "#ffe8bc" },
+    { image: sapatoGray, color: "#ffc0bc" },
+    { image: sapatoPink, color: "#dec699" },
+    { image: sapatoIndigo, color: "#e8dfcf" },
   ];
 
-  const [selectedProduct, setSelectedProduct] = useState(images[3]);
+  const [selectedProduct, setSelectedProduct] = useState(images[0]);
 
   const sizes = [36, 37, 38, 39, 40, 41];
 
@@ -72,8 +72,10 @@ function ProductDetail() {
         <h1 className="product-title">{product.name}</h1>
 
         <p className="product-reference">
-          {product.category?.name} | {product.mark?.name} | REF:{product.id}
-        </p>
+    {product.category?.name ? product.category.name : "Categoria não informada"} | 
+    {product.mark?.name ? product.mark.name : "Marca não informada"} | 
+    REF: {product.id}
+  </p>
 
         <div className="product-avaliation">
           <span className="stars">⭐⭐⭐⭐⭐</span>

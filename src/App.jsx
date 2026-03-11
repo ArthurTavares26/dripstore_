@@ -7,8 +7,7 @@ import CreateAccountPage from './Pages/CreateAccountPage';
 import ProductList from './Pages/ProductListPage';
 import Login from './Pages/Login'
 import MyInformationPages from './Pages/MyInformationPages';
-import ProductDetail from './Components/ProductDetail/ProductDetail';
-import ProductDetails from './Pages/ProductDetail';
+import ControllerProduct from './Pages/ControllerProduct';
 
 
 function App() {
@@ -18,13 +17,13 @@ function App() {
         <Routes>
           <Route path='/' element={<Homepage />} />
           <Route path='/products' element={<Productspage />} />
-          <Route path='/productsDetails' element={<ProductsDetailspage />} />
+          <Route path='/productsDetails/:id' element={<ProductsDetailspage />} />
           <Route path='/cart' element={<CartPage />} />
           <Route path='/createAccount' element={<CreateAccountPage />} />
           <Route path='/productList' element={<ProductList />} />
           <Route path='/login' element={<Login />} />
           <Route path='/myInformation' element={<MyInformationPages />} />
-          <Route path="/produto/:id" element={<ProductDetails />} />
+          <Route path="/controllerProduct" element={<ControllerProduct />} />
 
         </Routes>
       </BrowserRouter>
