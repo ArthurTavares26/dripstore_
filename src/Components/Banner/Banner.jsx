@@ -1,19 +1,38 @@
 import "./Banner.css"
-import shoeImage from "../../assets/shoeImage.png"
-import { useState } from "react";
+import { useEffect, useState } from "react"
 
 function Banner() {
-  const [value, setValue] = useState(1)
+
+  const [product, setProduct] = useState(null)
+  const [quantity, setQuantity] = useState(1)
+
+  useEffect(() => {
+    const savedProduct = localStorage.getItem("cartProduct")
+
+    if (savedProduct) {
+      setProduct(JSON.parse(savedProduct))
+    }
+  }, [])
 
   function increment() {
-    setValue(value + 1)  
+    setQuantity(quantity + 1)
   }
-  
+
   function decrement() {
-    if(value > 0) {
-      setValue(value - 1)
+    if (quantity > 1) {
+      setQuantity(quantity - 1)
     }
   }
+
+  if (!product) {
+    return <p>Carrinho vazio</p>
+  }
+
+  const price = Number(product.price)
+  const discount = price * 0.3
+  const finalPrice = price - discount
+
+  const subtotal = finalPrice * quantity
 
   return (
     <>
@@ -29,37 +48,53 @@ function Banner() {
           </div>
 
           <div className="products">
-            <img src={shoeImage} alt="Tênis Nike" />
+
+            <img src={product.image} alt={product.name} />
 
             <div className="product-description">
-              <p>Tênis Nike Revolution 6 Next Nature Masculino</p>
-              <p>Cor: Vermelho / Branco</p>
-              <p>Tamanho: 42</p>
+              <p>{product.name}</p>
+              <p>Tamanho: {product.size}</p>
             </div>
 
             <div className="product-counter">
+
               <div id="div-quantity">
                 <button id="btn-less" onClick={decrement}>−</button>
-                <span id="value" >{value}</span>
+                <span id="value">{quantity}</span>
                 <button id="btn-more" onClick={increment}>+</button>
               </div>
-              <a href="#" id="remove-item">Remover Item</a>
+
+              <a
+                href="#"
+                id="remove-item"
+                onClick={() => {
+                  localStorage.removeItem("cartProduct")
+                  setProduct(null)
+                }}
+              >
+                Remover Item
+              </a>
+
             </div>
 
             <div className="price">
+
               <p className="old-price">
-                <span>R$249,00 </span>
-                <span>R$249,00</span>
+                <span>R$ {price.toFixed(2)}</span>
+                <span>R$ {(price * quantity).toFixed(2)}</span>
               </p>
+
               <p className="current-price">
-                <span>R$219,00</span>
-                <span>R$219,00</span>
+                <span>R$ {finalPrice.toFixed(2)}</span>
+                <span>R$ {(finalPrice * quantity).toFixed(2)}</span>
               </p>
+
             </div>
 
           </div>
 
           <div className="transport-discount">
+
             <div className="discount-section">
               <h6>Cupom de desconto</h6>
               <input type="text" placeholder="Insira seu código" />
@@ -71,40 +106,46 @@ function Banner() {
               <input type="text" placeholder="Insira seu CEP" />
               <button>OK</button>
             </div>
+
           </div>
 
         </div>
 
         <div className="div-summary">
+
           <p>RESUMO</p>
 
           <p className="subtotal">
-            <span id="font">Subtotal:</span><span>R$249,00</span>
+            <span id="font">Subtotal:</span>
+            <span>R$ {(finalPrice * quantity).toFixed(2)}</span>
           </p>
 
           <p className="subtotal">
-            <span id="font">Frete:</span><span>R$0,00</span>
+            <span id="font">Frete:</span>
+            <span>R$0,00</span>
           </p>
 
           <p className="subtotal">
-            <span id="font">Desconto:</span><span>R$30,00</span>
+            <span id="font">Desconto:</span>
+            <span>R$ {(discount * quantity).toFixed(2)}</span>
           </p>
 
           <p className="subtotal">
-            <span id="total">Total:</span><span id="total-value">R$219,00</span>
+            <span id="total">Total:</span>
+            <span id="total-value">R$ {(finalPrice * quantity).toFixed(2)}</span>
           </p>
 
           <p className="part">
-            ou 10x de 24,90 sem juros
+            ou 10x de {(subtotal / 10).toFixed(2)} sem juros
           </p>
 
           <button id="orange-button">Continuar</button>
+
         </div>
 
       </section>
-
     </>
-  );
+  )
 }
 
 export default Banner

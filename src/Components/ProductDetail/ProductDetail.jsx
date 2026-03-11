@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import "./ProductDetail.css";
 
 import sapatoBlue from "../../assets/imgProductDetail/sapato-blue.png";
@@ -10,6 +10,7 @@ import sapatoYellow from "../../assets/imgProductDetail/sapato-yellow.png";
 
 function ProductDetail() {
   const { id } = useParams();
+  const navigate = useNavigate();
 
   const [product, setProduct] = useState(null);
   const [selectedSize, setSelectedSize] = useState(null);
@@ -33,18 +34,41 @@ function ProductDetail() {
       .catch((err) => console.error("Erro ao buscar produto:", err));
   }, [id]);
 
+  // 🔥 função para adicionar ao carrinho
+  function addToCart() {
+
+    if (!selectedSize) {
+      alert("Selecione um tamanho");
+      return;
+    }
+
+    const cartProduct = {
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      description: product.description,
+      size: selectedSize,
+      image: selectedProduct.image
+    };
+
+    localStorage.setItem("cartProduct", JSON.stringify(cartProduct));
+
+    navigate("/cart");
+  }
+
   if (!product) {
     return <p>Carregando produto...</p>;
   }
 
-  // 🔥 mesmo cálculo usado no Card
   const numericPrice = Number(product.price);
   const discount = numericPrice * 0.3;
   const discountedValue = numericPrice - discount;
 
   return (
     <div id="product-detail-container">
+
       <div id="product-image">
+
         <div
           className="product-image-primary"
           style={{ backgroundColor: selectedProduct.color }}
@@ -66,16 +90,18 @@ function ProductDetail() {
             </div>
           ))}
         </div>
+
       </div>
 
       <div className="product-info">
+
         <h1 className="product-title">{product.name}</h1>
 
         <p className="product-reference">
-    {product.category?.name ? product.category.name : "Categoria não informada"} | 
-    {product.mark?.name ? product.mark.name : "Marca não informada"} | 
-    REF: {product.id}
-  </p>
+          {product.category?.name ? product.category.name : "Categoria não informada"} | 
+          {product.mark?.name ? product.mark.name : "Marca não informada"} | 
+          REF: {product.id}
+        </p>
 
         <div className="product-avaliation">
           <span className="stars">⭐⭐⭐⭐⭐</span>
@@ -86,6 +112,7 @@ function ProductDetail() {
         </div>
 
         <div className="product-price">
+
           <span className="current-price">
             R$ {discountedValue.toFixed(2)}
           </span>
@@ -93,6 +120,7 @@ function ProductDetail() {
           <span className="old-price">
             R$ {numericPrice.toFixed(2)}
           </span>
+
         </div>
 
         <div className="product-description">
@@ -100,6 +128,7 @@ function ProductDetail() {
         </div>
 
         <div className="product-color">
+
           <h3>Cor</h3>
 
           <div className="color-palette">
@@ -116,9 +145,11 @@ function ProductDetail() {
               />
             ))}
           </div>
+
         </div>
 
         <div className="product-size">
+
           <h3>Escolha o tamanho</h3>
 
           <div className="size-container">
@@ -134,12 +165,15 @@ function ProductDetail() {
               </button>
             ))}
           </div>
+
         </div>
 
-        <button className="add-to-cart">
+        <button className="add-to-cart" onClick={addToCart}>
           Comprar
         </button>
+
       </div>
+
     </div>
   );
 }
