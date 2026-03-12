@@ -1,95 +1,51 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
-.related-products{
+.related-products {
   font-family: "Inter", sans-serif;
-  width: 70%;
-  margin: 70px;
-  padding: 2rem 0;
-  max-width: 1100px;
+  /* 1. CENTRALIZAÇÃO E LARGURA */
+  width: 100%;           /* Ocupa a largura disponível */
+  max-width: 1200px;     /* Define um limite para não espalhar demais em monitores gigantes */
+  margin: 70px auto;     /* O 'auto' nas laterais centraliza o bloco inteiro na página */
+  
+  /* 2. EVITAR SCROLL */
+  padding: 0 6rem;       /* Padding lateral para os cards não encostarem na borda do celular */
+  box-sizing: border-box; /* Garante que o padding não aumente o tamanho total do elemento */
+  
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-
 }
 
-.h1{
-  height: 10px;
+.cartoes {
   display: flex;
-  margin-left: 8vw;
-  color:#474747;
-  font-weight: 700;
-  font-size: 20px;
+  flex-direction: row;
+  justify-content: center; /* Centraliza os cards caso haja menos de 4 */
+  align-items: stretch;
+  width: 100%;
+  gap: 20px;              /* Espaçamento fixo entre os cards */
 }
 
-.descricao{
-    display: flex;
-    justify-content: space-between;
-    margin-bottom:  1rem;
+/* O componente Card deve ser flexível */
+.cartoes > * { 
+  flex: 1;                /* Faz todos os cards terem a mesma largura */
+  min-width: 0;           /* O segredo para o Flexbox não 'vazar' da tela e criar scroll */
+  max-width: 280px;       /* Evita que o card fique gigante se houver apenas um */
+}
+
+.descricao {
+  display: flex;
+  flex-direction: row;       /* Garante que fiquem na mesma linha */
+  justify-content: space-between; /* Empurra um para cada ponta */
+  align-items: center;       /* Alinha verticalmente ao centro */
+  width: 100%;               /* Garante que ocupe a largura total */
+}
+
+.titulo {
+  color: #474747;
+  font-weight: 700;
+  font-size: 16px;
 }
 
 .arrow{
-    margin-right: 8vw;
-    color: #C92071;
-}
-
-.cards{
-    display: flex;
-    justify-content: space-around;
-    line-height: 1vh;
-    width: 13vw;
-}
-
-.sneker{
-    color: #8F8F8F;
-    font-size:11px;
-    font-weight: 600;
-}
-
-.V8{
-    display: flex;
-    font-weight: 350;
-    font-size: 14px;
-}
-
-.price{
-   text-decoration: line-through ;
-   color: #8F8F8F;
-   font-weight: 400;
-}
-
-.image{
-    background-color: white;
-    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.059);
-    border-radius: 1%;
-    margin-bottom: 8%;
-    display: flex;
-    width: 80%;
-}
-
-.image img{
-    width: 80%;
-    display: flex;
-}
-
-.card{
-    border: none;
-    background-color: transparent;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.prices{
-    display: flex;
-    gap: 0.5vw;
-    font-weight: 800;
-}
-
-.cartoes{
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    padding: 10px 130px;
-    width: 30%;
-    gap: 10px;
+    margin: 0; 
+    color: #c92071;
 }
