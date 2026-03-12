@@ -28,6 +28,7 @@ function ProductHeight() {
                     produtos.map((produto) => (
                         <Card
                             key={produto.id}
+                            id={produto.id}
                             category={produto.category?.name}
                             name ={produto.name}
                             value = {produto.value}

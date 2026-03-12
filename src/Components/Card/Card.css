@@ -3,6 +3,7 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    cursor: pointer;
     margin: 2vh 2vw;
 }   
 #card-box{
