@@ -7,7 +7,7 @@ function ProductHeight() {
 
     useEffect(() => {
         async function fetchData() {
-            const response = await fetch('https://691e5f8abb52a1db22bdb573.mockapi.io/api/products');
+            const response = await fetch('http://localhost:3000/api/products');
             const data = await response.json()
             setProdutos(data)
         }
@@ -28,7 +28,7 @@ function ProductHeight() {
                     produtos.map((produto) => (
                         <Card
                             key={produto.id}
-                            category={produto.category}
+                            category={produto.category?.name}
                             name ={produto.name}
                             value = {produto.value}
                             discountedValue = {produto.discountedValue}
