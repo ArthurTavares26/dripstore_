@@ -9,36 +9,50 @@
   font-family: Arial, sans-serif;
   padding: 20px;
 }
-.discount-section button{
+
+.discount-section button {
   margin-top: 15px;
   background-color: #e3e2e2 !important;
+  border: none;
+  cursor: pointer;
 }
-.discount-section input{
-  background-color: #e3e2e2 !important;
 
+.discount-section input {
+  background-color: #e3e2e2 !important;
+  border: none;
+  padding: 8px;
+  border-radius: 5px;
 }
-.shipping-section button{
+
+.shipping-section button {
   margin-top: 15px;
   background-color: #e3e2e2 !important;
+  border: none;
+  cursor: pointer;
 }
-.shipping-section input{
-  background-color: #e3e2e2 !important;
 
+.shipping-section input {
+  background-color: #e3e2e2 !important;
+  border: none;
+  padding: 8px;
+  border-radius: 5px;
 }
-#div-quantity{
-  display: flex ;
+
+#div-quantity {
+  display: flex;
   align-items: center;
 }
+
 .cart-section > div:first-child {
   flex: 2;
 }
 
-.product-description{
-    width: 32%;
+.product-description {
+  width: 32%;
 }
 
-.product-description p:first-child{
-    font-weight: bold;
+.product-description p:first-child {
+  font-weight: bold;
 }
 
 .my-cart {
@@ -60,12 +74,14 @@
   justify-content: space-between;
   gap: 15px;
   border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
 }
 
 .products img {
   width: 110px;
   height: 100px;
   background-color: gainsboro;
+  object-fit: cover;
 }
 
 .product-counter > div {
@@ -87,16 +103,20 @@
   justify-content: center;
   align-items: center;
   transition: all 0.3s ease;
-  margin-bottom: 15px;
 }
 
 #remove-item {
   color: black;
+  display: block;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
 }
 
 .price {
   text-align: right;
   font-size: 0.9rem;
+  text-decoration: none;
 }
 
 .old-price {
@@ -109,7 +129,23 @@
 .current-price {
   display: flex;
   gap: 50px;
+}
+
+.current-price .unit-price {
+  font-weight: normal;
+  color: black;
+}
+
+.current-price .total-price {
   font-weight: bold;
+  color: rgb(244,29,136);
+}
+
+.coupon-applied {
+  margin-top: 10px;
+  color: green;
+  font-weight: bold;
+  font-size: 0.9rem;
 }
 
 .transport-discount {
@@ -124,13 +160,12 @@
 }
 
 .transport-discount input {
-  width: 70%;
-  padding: 6px;
-  margin-right: 8px;
-  border: none;
-  border-radius: 5px;
-  background-color: whitesmoke;
   width: 250px;
+  padding: 10px;
+  margin-right: 8px;
+  border-radius: 5px;
+  border: none;
+  background-color: whitesmoke;
   height: 65px;
 }
 
@@ -151,16 +186,7 @@
   margin-left: 10px;
 }
 
-.summary h6 {
-  margin-bottom: 10px;
-}
-
-.summary p {
-  margin: 4px 0;
-  font-size: 0.9rem;
-}
-
-.div-summary p:first-child{
+.div-summary p:first-child {
   border-bottom: 1px solid #ddd;
   padding-bottom: 10px;
   margin-bottom: 15px;
@@ -168,12 +194,12 @@
 }
 
 .part {
-  padding-bottom: 10px;
-  margin-bottom: 15px;
   display: flex;
   margin-left: 80px;
   font-size: 0.9rem;
   color: gray;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
 }
 
 .subtotal {
@@ -210,7 +236,22 @@
     flex-direction: column;
   }
 
-  .summary {
+  .div-summary {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 20px;
+  }
+
+  .transport-discount {
+    flex-direction: column;
+  }
+
+  .transport-discount input {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .transport-discount button {
     width: 100%;
   }
 }
